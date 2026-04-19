@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (large files — track only metadata and results)
+data/raw_genbank/
+data/hexon_fasta/
+data/alignments/
+
+# Outputs (figures and results are reproducible — optionally track them)
+# Uncomment to exclude from git:
+# outputs/figures/
+# outputs/results/
+
+# Logs
+outputs/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Temporary
+*.tmp
+*.bak

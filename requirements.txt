@@ -1,0 +1,26 @@
+# ============================================================
+# HAdV Hexon HVR Analysis — Python dependencies
+# ============================================================
+
+# Core bioinformatics
+biopython>=1.83
+
+# Data manipulation
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualisation
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Config
+pyyaml>=6.0
+
+# Testing
+pytest>=8.0.0
+
+# Optional — faster FASTA I/O (recommended for large datasets)
+# pyfastx>=2.0.0
+
+# Optional — sequence logos
+# logomaker>=0.8

@@ -1,0 +1,63 @@
+# =============================================================================
+# HAdV Hexon Analysis — Pipeline Configuration
+# =============================================================================
+
+project:
+  name: "HAdV-B Hexon Hypervariable Region Analysis"
+  version: "1.0.0"
+
+paths:
+  data_dir: "data"
+  raw_genbank_dir: "data/raw_genbank"
+  hexon_fasta_dir: "data/hexon_fasta"
+  alignments_dir: "data/alignments"
+  outputs_dir: "outputs"
+  figures_dir: "outputs/figures"
+  results_dir: "outputs/results"
+  logs_dir: "outputs/logs"
+
+# Adenovirus types to analyse
+analysis:
+  types:
+    - "HAdV-3"
+    - "HAdV-7"
+    - "HAdV-16"
+    - "HAdV-21"
+  sequence_type: "aa"   # 'aa' or 'nt'
+
+# Hexon extraction
+extraction:
+  frame_adjust_policy: "trim"   # 'trim' or 'pad'
+  prefer_annotated_translation: true
+
+# Multiple-sequence alignment
+alignment:
+  tool: "mafft"          # 'mafft' or 'clustalo'
+  threads: 4
+  mafft_args: "--auto"
+  clustalo_args: "--force"
+  mafft_exe: null        # Set to path string if not on system PATH
+  clustalo_exe: null
+
+# HVR detection (Shannon-entropy sliding window)
+hvr_detection:
+  window_size: 7
+  step_size: 1
+  entropy_threshold: 0.3   # bits; sites above this are "variable"
+  min_hvr_length: 5         # minimum consecutive variable sites to call an HVR
+  merge_gap: 3              # merge HVR windows separated by ≤ this many conserved sites
+
+# Visualisation
+plotting:
+  style: "seaborn-v0_8-whitegrid"
+  dpi: 300
+  figure_format: "png"
+  palette:
+    "HAdV-3":  "#2196F3"
+    "HAdV-7":  "#F44336"
+    "HAdV-16": "#4CAF50"
+    "HAdV-21": "#FF9800"
+  font_family: "DejaVu Sans"
+
+# Reproducibility
+random_seed: 42
